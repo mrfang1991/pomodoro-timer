@@ -1,50 +1,325 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version: 1.0.0 → 1.1.0 (Minor - 原则 III 重大扩展)
+- Modified Principles:
+  * 原则 III "用户体验一致性" - 新增跨平台一致性专项要求
+    - 新增"跨平台行为一致性"子节
+    - 新增"平台特性合理差异"子节
+    - 新增"跨平台测试策略"子节
+    - 新增"一致性审查清单"子节
+    - 扩展平台适配指导细节
+- Added Sections: 无
+- Removed Sections: 无
+- Templates Status:
+  ✅ plan-template.md - 已包含跨平台 UX 检查,无需额外更新
+  ✅ spec-template.md - 已包含 UX Criteria,无需额外更新
+  ✅ tasks-template.md - 已包含跨平台验证任务,无需额外更新
+- Follow-up TODOs: 无
+- Change Rationale: 基于用户要求,在现有原则基础上增强跨平台用户体验一致性的具体实施细节和验证标准
+-->
 
-## Core Principles
+# Tomato Clock v2 项目宪章
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原则
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. 代码质量至上 (Code Quality First)
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+所有代码提交必须遵循以下标准:
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+- **类型安全**: 必须使用 TypeScript 严格模式,不允许使用 `any` 类型(除非有明确的技术理由并注释说明)
+- **组件化设计**: UI 组件必须遵循单一职责原则,每个组件不超过 200 行代码
+- **可维护性**: 所有业务逻辑必须从视图层分离,使用组合式函数(Composables)封装可复用逻辑
+- **代码规范**: 必须通过 ESLint 和 Prettier 检查,无警告、无错误
+- **文档要求**: 所有公共 API、复杂业务逻辑必须包含 JSDoc 注释
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**理由**: UniApp 跨平台特性要求代码具有高度可维护性和可移植性,严格的代码质量标准确保应用在多个平台(H5、微信小程序、App等)上行为一致。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### II. 测试驱动开发 (Test-Driven Development)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+测试是非协商的强制要求:
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- **测试优先**: 所有新功能开发必须遵循 TDD 流程 - 先编写测试 → 确认测试失败 → 实现功能 → 确认测试通过
+- **覆盖率要求**: 
+  - 核心业务逻辑单元测试覆盖率必须达到 **85%**
+  - 组合式函数(Composables)必须达到 **90%** 覆盖率
+  - 工具函数必须达到 **100%** 覆盖率
+- **测试类型**:
+  - **单元测试**: 使用 Vitest 测试所有业务逻辑、工具函数、Composables
+  - **组件测试**: 使用 @vue/test-utils 测试所有 UI 组件的行为
+  - **集成测试**: 关键用户流程(如番茄钟计时、任务管理)必须有端到端测试
+- **测试命名**: 测试必须使用 `describe-it` 模式,清晰描述测试场景
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**理由**: 番茄钟应用的核心是计时逻辑和状态管理,任何逻辑错误都会严重影响用户体验。TDD 确保代码在多平台运行时的可靠性。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### III. 跨平台用户体验一致性 (Cross-Platform UX Consistency)
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+跨平台用户体验必须保持核心一致性,同时尊重平台特性:
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+#### 核心体验一致性(强制)
+
+- **响应式设计**: 所有尺寸单位必须使用 `rpx` (responsive pixel),确保在不同屏幕尺寸下自适应
+  - 布局结构在所有平台保持一致
+  - 关键元素的相对位置和比例保持一致
+  - 内容密度适配不同屏幕尺寸(但保持信息层级)
+  
+- **交互反馈一致性**: 
+  - 所有用户操作必须在 **100ms** 内提供视觉/触觉反馈
+  - 长时间操作(>500ms)必须显示加载指示器,样式跨平台统一
+  - 错误状态必须提供明确的提示和恢复路径,措辞和交互模式一致
+  - 成功/警告/错误反馈的颜色系统跨平台统一
+
+- **功能可用性一致性**:
+  - 核心功能(计时、暂停、重置、任务管理)在所有平台必须可用
+  - 功能入口的位置和操作方式保持一致
+  - 相同功能的操作步骤数量一致(不因平台而增减)
+  - 数据同步保证跨平台数据一致性(同一账户多端一致)
+
+#### 跨平台行为一致性
+
+- **状态管理一致性**:
+  - 应用状态(运行中、暂停、完成)在所有平台表现一致
+  - 状态转换逻辑完全一致(不因平台差异而改变)
+  - 后台/前台切换时状态保持一致(H5刷新、小程序切后台、App后台)
+  
+- **数据持久化一致性**:
+  - 用户数据(任务、设置、统计)必须本地持久化
+  - 数据结构跨平台一致,支持数据导入/导出
+  - 应用重启后状态恢复行为一致
+  - 本地数据迁移策略跨平台一致
+
+- **时间行为一致性**:
+  - 计时器精度跨平台一致(±100ms 误差标准)
+  - 后台计时行为明确定义(是否支持后台计时需跨平台一致说明)
+  - 通知提醒时机跨平台一致(番茄钟结束通知)
+
+#### 平台特性合理差异(允许)
+
+以下差异是合理的,但必须明确文档化:
+
+- **平台适配差异**:
+  - 遵循各平台设计规范(iOS HIG、Material Design、微信小程序设计指南)
+  - 使用条件编译处理平台特定交互(如 iOS 返回手势、Android 返回键)
+  - 原生能力差异(如 H5 无振动,小程序有限推送)
+  - 性能特性差异(启动时间:H5 ≤1s、小程序 ≤2s、App ≤3s)
+
+- **必须记录的合理差异**:
+  - 在文档中明确列出所有平台差异点
+  - 说明差异的技术原因(平台限制 vs 设计选择)
+  - 提供平台特定的最佳实践替代方案
+  - 用户可感知的差异必须在产品介绍中说明
+
+#### 无障碍访问一致性
+
+- **语义化标签**: 所有交互元素必须有明确的语义化标签,跨平台一致
+- **文字可读性**: 文字大小不小于 24rpx,对比度符合 WCAG AA 标准
+- **深色模式**: 必须支持深色模式,跨平台主题一致
+- **键盘导航**: H5 平台必须支持键盘导航,符合桌面访问习惯
+- **屏幕阅读器**: 关键操作支持屏幕阅读器(VoiceOver、TalkBack)
+
+#### 跨平台测试策略
+
+必须实施以下测试以验证跨平台一致性:
+
+- **自动化一致性测试**:
+  - 核心用户流程在所有目标平台执行自动化测试
+  - 使用统一的测试用例,验证行为一致性
+  - 计时器精度在所有平台自动化验证
+  - 状态转换逻辑跨平台自动化回归测试
+
+- **手动一致性验证**:
+  - 每次发布前在所有目标平台手动测试关键流程
+  - 使用一致性检查清单(见下文)
+  - 视觉回归测试(截图对比,允许合理的平台设计差异)
+  - 性能基准测试(验证各平台性能目标)
+
+- **用户验收测试**:
+  - 邀请真实用户在多平台测试
+  - 收集跨平台体验反馈
+  - 识别用户感知的不一致点
+
+#### 跨平台一致性审查清单
+
+每个功能发布前必须通过以下检查:
+
+**功能层面**:
+- [ ] 核心功能在 H5、小程序、App 均可用
+- [ ] 功能入口位置一致(相同导航层级)
+- [ ] 操作步骤数量一致
+- [ ] 功能完成后的结果状态一致
+
+**交互层面**:
+- [ ] 操作反馈时间符合 100ms 标准(所有平台)
+- [ ] 加载指示器样式统一
+- [ ] 错误提示措辞和样式一致
+- [ ] 手势/点击交互响应一致
+
+**视觉层面**:
+- [ ] 布局结构一致(允许安全区适配)
+- [ ] 色彩系统一致(主题色、状态色)
+- [ ] 字体大小相对比例一致(rpx 单位)
+- [ ] 图标和插图风格统一
+
+**数据层面**:
+- [ ] 数据结构跨平台一致
+- [ ] 状态持久化机制验证
+- [ ] 数据迁移/导出格式一致
+- [ ] 多端数据同步验证(如有云端)
+
+**性能层面**:
+- [ ] 各平台启动时间达标(H5≤1s、小程序≤2s、App≤3s)
+- [ ] 计时器精度验证(±100ms)
+- [ ] 内存占用符合标准(≤50MB/页面)
+- [ ] 包体积控制(小程序主包≤2MB)
+
+**无障碍层面**:
+- [ ] 语义化标签验证
+- [ ] 深色模式跨平台一致
+- [ ] 对比度检查(WCAG AA)
+- [ ] 屏幕阅读器测试(关键流程)
+
+**文档层面**:
+- [ ] 平台差异已文档化
+- [ ] 平台特定操作已说明
+- [ ] 用户感知差异已告知
+- [ ] 技术限制已记录
+
+**理由**: 番茄钟应用需要在多个平台(H5、小程序、App)提供一致的专注体验,任何核心体验的不一致都会打断用户的专注状态,降低工具的可信度。同时,尊重平台特性能提供更原生的体验,需要在一致性和平台优化之间找到平衡。
+
+### IV. 性能为核心 (Performance as Core)
+
+性能指标是质量门禁的一部分:
+
+- **启动性能**:
+  - 首屏渲染时间必须在 **1 秒**内(H5)
+  - 小程序冷启动必须在 **2 秒**内
+  - App 冷启动必须在 **3 秒**内
+- **运行时性能**:
+  - 页面切换动画必须保持 **60 FPS**
+  - 列表滚动必须流畅(使用虚拟滚动处理大数据集)
+  - 计时器精度误差必须在 **±100ms** 以内
+- **内存管理**:
+  - 单个页面内存占用不超过 **50MB**
+  - 必须及时清理定时器、事件监听器、订阅
+  - 使用 `onUnmounted` 生命周期清理资源
+- **包体积**:
+  - 主包体积不超过 **2MB** (小程序限制)
+  - 按需加载非核心功能(分包策略)
+  - 图片资源必须压缩,优先使用矢量图标
+- **网络优化**:
+  - API 请求必须实现错误重试(最多 3 次)
+  - 实现请求缓存策略(短期缓存配置数据)
+  - 支持离线模式(本地优先策略)
+
+**理由**: 番茄钟应用的核心价值是不间断的计时体验,任何性能问题(卡顿、崩溃、计时不准)都会破坏用户的专注状态。
+
+## 性能标准
+
+### 监控指标
+
+所有性能指标必须通过自动化工具监控:
+
+- **Core Web Vitals** (H5平台):
+  - LCP (Largest Contentful Paint) < 2.5s
+  - FID (First Input Delay) < 100ms
+  - CLS (Cumulative Layout Shift) < 0.1
+- **小程序性能分数**: 必须保持在 **90 分以上**(微信小程序开发者工具评分)
+- **App 性能**: 使用 UniApp 性能分析工具监控,无明显性能瓶颈
+
+### 性能审计
+
+- 每次发布前必须运行性能测试套件
+- 任何性能退化(>10%)必须提供技术分析和优化方案
+- 关键路径(启动、计时器启动/暂停/重置)必须有性能基准测试
+
+## 开发工作流
+
+### 分支策略
+
+- `main`: 生产环境分支,受保护,仅接受经过 CR 的合并
+- `develop`: 开发分支,日常开发在此基础上创建功能分支
+- `feature/[###-feature-name]`: 功能分支,从 `develop` 创建
+- `hotfix/[issue-number]`: 紧急修复分支,从 `main` 创建
+
+### 代码审查要求
+
+所有代码必须经过审查才能合并:
+
+- **技术审查**: 至少一名团队成员审查代码质量、架构设计
+- **宪章合规性审查**: 验证是否符合本宪章所有原则
+- **测试审查**: 验证测试覆盖率、测试质量
+- **性能审查**: 关键路径变更必须提供性能对比数据
+- **跨平台一致性审查**: 使用一致性审查清单(原则 III)验证
+
+### 质量门禁
+
+以下检查必须全部通过才能合并:
+
+1. ✅ 所有自动化测试通过(包括跨平台自动化测试)
+2. ✅ 代码覆盖率达标(见原则 II)
+3. ✅ ESLint/Prettier 检查通过(0 警告)
+4. ✅ TypeScript 类型检查通过(0 错误)
+5. ✅ 性能基准测试通过(无退化)
+6. ✅ 跨平台一致性审查清单完成(见原则 III)
+7. ✅ 至少一名审查者批准
+8. ✅ 宪章合规性确认
+
+### 提交规范
+
+使用 Conventional Commits 规范:
+
+- `feat`: 新功能
+- `fix`: 错误修复
+- `perf`: 性能优化
+- `test`: 测试相关
+- `refactor`: 代码重构
+- `docs`: 文档更新
+- `style`: 代码格式(不影响功能)
+- `chore`: 构建/工具配置
+
+示例: `feat: 添加番茄钟白噪音功能 (#123)`
+
+## 治理
+
+### 宪章修订流程
+
+本宪章是项目最高准则,修订必须遵循以下流程:
+
+1. **提案**: 任何团队成员可以提出修订提案,必须包含:
+   - 修订原因和背景
+   - 具体变更内容
+   - 对现有代码的影响评估
+   - 迁移计划(如需要)
+2. **讨论**: 团队集体讨论,至少 3 个工作日的讨论期
+3. **投票**: 需要团队 **2/3 多数**同意
+4. **文档更新**: 更新宪章版本号,记录变更历史
+5. **依赖更新**: 同步更新所有模板文件(plan-template.md、spec-template.md、tasks-template.md)
+
+### 版本控制
+
+- **MAJOR** (X.0.0): 删除或重新定义核心原则,向后不兼容
+- **MINOR** (x.Y.0): 新增原则或重大扩展,向后兼容
+- **PATCH** (x.y.Z): 澄清说明、措辞优化、修正错误
+
+### 合规性审查
+
+- **每个 PR**: 必须通过自动化质量门禁
+- **每周**: 团队 Code Review 会议,讨论宪章执行情况
+- **每个迭代**: 回顾宪章的适用性,提出改进建议
+- **每季度**: 全面审计,评估宪章对项目质量的影响
+
+### 例外处理
+
+违反宪章原则的代码原则上不允许合并,但特殊情况可申请例外:
+
+- 必须在 PR 中明确说明违反的原则和理由
+- 必须提供替代方案被拒绝的技术分析
+- 必须获得至少 **2 名资深成员**批准
+- 必须创建技术债务 Issue,规划偿还时间
+
+### 指导文件
+
+运行时开发指导参考本宪章。如需补充实施细节,可创建 `.specify/guidance/` 目录下的指导文件,但不得与本宪章冲突。
+
+---
+
+**版本**: 1.1.0 | **批准日期**: 2025-12-14 | **最后修订**: 2025-12-14

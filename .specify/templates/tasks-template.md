@@ -8,7 +8,7 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: The examples below include test tasks. 根据项目宪章,测试是**强制性**的 - 必须遵循 TDD 流程:先写测试 → 确认失败 → 实现功能 → 确认通过。测试任务必须排在实现任务之前。
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -49,8 +49,12 @@ description: "Task list template for feature implementation"
 **Purpose**: Project initialization and basic structure
 
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T002 Initialize TypeScript + Vue 3 + UniApp project with dependencies
+- [ ] T003 [P] Configure ESLint + Prettier (enforce 0 warnings policy)
+- [ ] T004 [P] Configure TypeScript strict mode (tsconfig.json)
+- [ ] T005 [P] Setup testing framework (Vitest + @vue/test-utils)
+- [ ] T006 [P] Configure test coverage reporting (target thresholds)
+- [ ] T007 [P] Setup Git hooks (pre-commit: lint/test, commit-msg: conventional commits)
 
 ---
 
@@ -79,21 +83,26 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (强制性 - 根据宪章原则 II) ✅
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **关键: 必须先写这些测试,确认它们失败后再开始实现**
+> 测试覆盖率要求: 核心逻辑 ≥85%、Composables ≥90%、工具函数 100%
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].spec.ts
+- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].spec.ts
+- [ ] T012 [P] [US1] Unit tests for [composable/util] in tests/unit/test_[name].spec.ts
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T013 [P] [US1] Create [Entity1] model in src/models/[entity1].ts
+- [ ] T014 [P] [US1] Create [Entity2] model in src/models/[entity2].ts
+- [ ] T015 [US1] Implement [Composable] in src/composables/use[Name].ts (depends on T013, T014)
+- [ ] T016 [US1] Implement [component/feature] in src/[location]/[file].vue
+- [ ] T017 [US1] Add validation and error handling with user-friendly feedback
+- [ ] T018 [US1] Add resource cleanup (timers/listeners) in onUnmounted hooks
+- [ ] T019 [US1] Verify TypeScript strict mode compliance (no `any` types)
+- [ ] T020 [US1] Verify ESLint/Prettier compliance (0 warnings)
+- [ ] T021 [US1] Verify test coverage meets requirements (run coverage report)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -105,17 +114,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (强制性 - 根据宪章原则 II) ✅
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T022 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].spec.ts
+- [ ] T023 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].spec.ts
+- [ ] T024 [P] [US2] Unit tests for [composable/util] in tests/unit/test_[name].spec.ts
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T025 [P] [US2] Create [Entity] model in src/models/[entity].ts
+- [ ] T026 [US2] Implement [Composable] in src/composables/use[Name].ts
+- [ ] T027 [US2] Implement [component/feature] in src/[location]/[file].vue
+- [ ] T028 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T029 [US2] Verify TypeScript/ESLint compliance and test coverage
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -127,16 +138,18 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (强制性 - 根据宪章原则 II) ✅
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T030 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].spec.ts
+- [ ] T031 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].spec.ts
+- [ ] T032 [P] [US3] Unit tests for [composable/util] in tests/unit/test_[name].spec.ts
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T033 [P] [US3] Create [Entity] model in src/models/[entity].ts
+- [ ] T034 [US3] Implement [Composable] in src/composables/use[Name].ts
+- [ ] T035 [US3] Implement [component/feature] in src/[location]/[file].vue
+- [ ] T036 [US3] Verify TypeScript/ESLint compliance and test coverage
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -148,14 +161,29 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase N: Polish & Cross-Cutting Concerns
 
-**Purpose**: Improvements that affect multiple user stories
+**Purpose**: Improvements that affect multiple user stories, and final constitution compliance verification
 
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX Performance benchmarking (启动时间、FPS、内存占用)
+- [ ] TXXX [P] Additional unit tests (if needed to meet coverage targets)
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Final constitution compliance check:
+  - [ ] All code passes TypeScript strict mode (0 errors)
+  - [ ] All code passes ESLint/Prettier (0 warnings)
+  - [ ] Test coverage meets targets (85%/90%/100% by type)
+  - [ ] Performance benchmarks meet targets
+  - [ ] Cross-platform UX consistency verified:
+    - [ ] Core features tested on H5, 小程序, App
+    - [ ] Functional consistency verified (same entry points, same steps)
+    - [ ] Interaction feedback consistent (<100ms)
+    - [ ] Visual consistency verified (layout, colors, icons)
+    - [ ] Data persistence verified across platforms
+    - [ ] Platform differences documented
+  - [ ] Cross-platform consistency checklist completed (原则 III)
+  - [ ] Resource cleanup verified (no memory leaks)
 
 ---
 
