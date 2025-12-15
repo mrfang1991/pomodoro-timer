@@ -1,0 +1,29 @@
+# tomato-clock-v2 Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-12-14
+
+## Active Technologies
+
+- TypeScript 5.x + Vue 3.4+ (Composition API) + UniApp 3.x (001-pomodoro-timer)
+
+## Project Structure
+
+```text
+src/
+tests/
+```
+
+## Commands
+
+npm test && npm run lint
+
+## Code Style
+
+TypeScript 5.x + Vue 3.4+ (Composition API) + UniApp 3.x: Follow standard conventions
+
+## Recent Changes
+
+- 001-pomodoro-timer: Added TypeScript 5.x + Vue 3.4+ (Composition API) + UniApp 3.x
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

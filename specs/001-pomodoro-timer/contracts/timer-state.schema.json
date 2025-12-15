@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tomato-clock.app/schemas/timer-state.schema.json",
+  "title": "TimerSession",
+  "description": "计时器会话状态(运行时)",
+  "type": "object",
+  "required": ["id", "startTime", "duration", "elapsed", "remaining", "state"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUID v4 格式的会话标识"
+    },
+    "startTime": {
+      "type": "number",
+      "minimum": 0,
+      "description": "开始时间戳(performance.now()微秒精度)"
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 60000,
+      "maximum": 10800000,
+      "description": "设定时长(毫秒,1分钟~3小时)"
+    },
+    "elapsed": {
+      "type": "number",
+      "minimum": 0,
+      "description": "已经过时长(毫秒)"
+    },
+    "remaining": {
+      "type": "number",
+      "minimum": 0,
+      "description": "剩余时长(毫秒)"
+    },
+    "state": {
+      "type": "string",
+      "enum": ["idle", "running", "paused", "completed", "cancelled"],
+      "description": "计时器状态"
+    },
+    "tagId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "关联标签ID(可选,P4功能)"
+    },
+    "backgroundTime": {
+      "type": "number",
+      "minimum": 0,
+      "description": "进入后台时间戳(Date.now())"
+    }
+  },
+  "examples": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "startTime": 123456789.123,
+      "duration": 1500000,
+      "elapsed": 300000,
+      "remaining": 1200000,
+      "state": "running",
+      "tagId": "660e8400-e29b-41d4-a716-446655440001",
+      "backgroundTime": 1702540800000
+    }
+  ]
+}
+

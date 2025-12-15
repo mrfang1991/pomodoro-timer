@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tomato-clock.app/schemas/error-log.schema.json",
+  "title": "ErrorLog",
+  "description": "错误日志记录",
+  "type": "object",
+  "required": ["id", "timestamp", "level", "category", "message"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUID v4 格式的日志标识"
+    },
+    "timestamp": {
+      "type": "number",
+      "minimum": 0,
+      "description": "错误发生时间戳(Date.now())"
+    },
+    "level": {
+      "type": "string",
+      "enum": ["error", "warn"],
+      "description": "日志级别"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["timer", "storage", "audio", "notification"],
+      "description": "错误分类"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "错误消息"
+    },
+    "stack": {
+      "type": "string",
+      "description": "堆栈跟踪(可选)"
+    },
+    "context": {
+      "type": "object",
+      "description": "上下文信息(任意 JSON 对象)"
+    }
+  },
+  "examples": [
+    {
+      "id": "880e8400-e29b-41d4-a716-446655440003",
+      "timestamp": 1702540800000,
+      "level": "error",
+      "category": "storage",
+      "message": "Failed to save timer state: quota exceeded",
+      "stack": "Error: quota exceeded\n  at saveState (storage.ts:42)",
+      "context": {
+        "action": "saveTimerState",
+        "dataSize": 2048576
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tomato-clock.app/schemas/task-record.schema.json",
+  "title": "TaskRecord",
+  "description": "任务记录(历史数据)",
+  "type": "object",
+  "required": ["id", "startTime", "endTime", "duration", "actualDuration", "status", "createdAt"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUID v4 格式的记录标识"
+    },
+    "startTime": {
+      "type": "number",
+      "minimum": 0,
+      "description": "开始时间戳(Date.now())"
+    },
+    "endTime": {
+      "type": "number",
+      "minimum": 0,
+      "description": "结束时间戳(Date.now(),必须 >= startTime)"
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 60000,
+      "maximum": 10800000,
+      "description": "设定时长(毫秒,1分钟~3小时)"
+    },
+    "actualDuration": {
+      "type": "number",
+      "minimum": 0,
+      "description": "实际完成时长(毫秒,≤ duration)"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "cancelled", "interrupted"],
+      "description": "完成状态"
+    },
+    "tagId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "关联标签ID(可选,P4功能)"
+    },
+    "createdAt": {
+      "type": "number",
+      "minimum": 0,
+      "description": "创建时间戳(Date.now())"
+    }
+  },
+  "examples": [
+    {
+      "id": "770e8400-e29b-41d4-a716-446655440002",
+      "startTime": 1702540800000,
+      "endTime": 1702542300000,
+      "duration": 1500000,
+      "actualDuration": 1500000,
+      "status": "completed",
+      "tagId": "660e8400-e29b-41d4-a716-446655440001",
+      "createdAt": 1702542300000
+    }
+  ]
+}
+

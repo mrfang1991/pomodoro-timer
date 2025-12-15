@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tomato-clock.app/schemas/user-settings.schema.json",
+  "title": "UserSettings",
+  "description": "用户个性化设置",
+  "type": "object",
+  "required": ["workDuration", "breakDuration", "soundEnabled", "soundType", "vibrationEnabled", "autoStartBreak", "theme", "version"],
+  "properties": {
+    "workDuration": {
+      "type": "number",
+      "minimum": 60000,
+      "maximum": 10800000,
+      "default": 1500000,
+      "description": "工作时长(毫秒,默认 25 分钟)"
+    },
+    "breakDuration": {
+      "type": "number",
+      "minimum": 60000,
+      "maximum": 3600000,
+      "default": 300000,
+      "description": "休息时长(毫秒,默认 5 分钟)"
+    },
+    "soundEnabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "是否启用提醒音"
+    },
+    "soundType": {
+      "type": "string",
+      "enum": ["bell-1", "bell-2", "bell-3"],
+      "default": "bell-1",
+      "description": "提醒音类型"
+    },
+    "vibrationEnabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "是否启用振动(H5 平台强制为 false)"
+    },
+    "autoStartBreak": {
+      "type": "boolean",
+      "default": false,
+      "description": "工作结束后自动开始休息倒计时"
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["auto", "light", "dark"],
+      "default": "auto",
+      "description": "主题模式"
+    },
+    "version": {
+      "type": "number",
+      "minimum": 1,
+      "default": 1,
+      "description": "设置版本号(用于迁移)"
+    }
+  },
+  "examples": [
+    {
+      "workDuration": 1500000,
+      "breakDuration": 300000,
+      "soundEnabled": true,
+      "soundType": "bell-1",
+      "vibrationEnabled": true,
+      "autoStartBreak": false,
+      "theme": "auto",
+      "version": 1
+    }
+  ]
+}
+
